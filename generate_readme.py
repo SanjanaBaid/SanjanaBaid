@@ -64,7 +64,7 @@ def get_loc_additions_deletions(repos):
         if r.status_code != 200:
             continue
         for contributor in r.json() or []:
-            if contributor.get("author", {}).get("login") == GITHUB_USERNAME:
+            if (contributor.get("author") or {}).get("login") == GITHUB_USERNAME:
                 for week in contributor.get("weeks", []):
                     additions += week.get("a", 0)
                     deletions += week.get("d", 0)
